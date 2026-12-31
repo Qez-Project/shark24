@@ -17,6 +17,26 @@
 
 int main(int argc, char *argv[]) {
     // Если запросили версию | If version requested
+    if (argc >= 2 && (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0)) { // Если запросили справку | If help requested
+        printf("\033[1;34m"); // Синий цвет | Blue color
+        printf("shark24 %s — A fast and minimalist code search tool 🦈\n", SHARK_VERSION); // Версия и описание | Version and description
+        printf("\033[0m"); // Сброс цвета | Reset color
+        printf("\n"); // Пустая строка | Empty line
+        printf("Usage: %s [-i] [-n] [-l] [-c] [-e <exclude_dir>] <keyword> <directory>\n", argv[0]); // Использование | Usage
+        printf("\n"); // Пустая строка | Empty line
+        printf("Options:\n"); // Опции | Options
+        printf("  -i              Ignore case when searching | Игнорировать регистр при поиске\n");
+        printf("  -n              Show line numbers | Показывать номера строк\n");
+        printf("  -l              Only print filenames with matches | Печатать только имена файлов с совпадениями\n");
+        printf("  -c              Print count of matches per file | Печатать количество совпадений в файле\n");
+        printf("  -e <dir>        Exclude a directory from search | Исключить папку из поиска\n");
+        printf("  -h, --help      Show this help message | Показать это сообщение справки\n");
+        printf("  -v, --version   Show version | Показать версию\n");
+        printf("\n"); // Пустая строка | Empty line
+        printf("Example: %s -i \"todo\" ./src\n", argv[0]); // Пример | Example
+        return 0; // Успешный выход | Successful exit
+    }
+
     if (argc >= 2 && (strcmp(argv[1], "--version") == 0 || strcmp(argv[1], "-v") == 0)) {
         printf("\033[1;34m"); // Синий цвет | Blue color
         printf("shark24 version %s\n", SHARK_VERSION); // Вывод версии | Print version
